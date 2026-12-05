@@ -1,0 +1,8 @@
+{
+  "name": "mokemono-site-leads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Прием заявок Mokemono Auto и пересылка в Telegram-группу",
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node server.js"}
+}
