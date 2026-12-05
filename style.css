@@ -69,3 +69,34 @@ body{isolation:isolate} .speed-field{position:fixed;inset:0;overflow:hidden;poin
 
 /* Anti-spam honeypot: intentionally hidden from human visitors */
 .botcheck{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(100%)!important;white-space:nowrap!important}
+
+
+/* Mokemono Auto — keep delivery symbols as wide as the inspection check */
+.rail-grid .feature-icon {
+  width: 48px;
+  min-width: 48px;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .rail-grid .feature-icon {
+    width: 40px;
+    min-width: 40px;
+  }
+}
+@media (max-width: 400px) {
+  .rail-grid .feature-icon {
+    width: 34px;
+    min-width: 34px;
+  }
+}
+
+/* Mokemono Auto — direct Telegram and WhatsApp contact buttons */
+.contact-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; max-width:560px; }
+.contact-link { display:inline-flex !important; align-items:center; justify-content:flex-start; gap:12px; min-height:56px; flex:1 1 195px; padding:12px 16px; border:1px solid #8e3a48; border-radius:7px; background:#1a161a; color:#fff; text-decoration:none; font-size:15px; font-weight:700; letter-spacing:.01em; transition:background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.contact-link:hover { background:#28161e; border-color:#ec3c53; transform:translateY(-2px); box-shadow:0 8px 24px #e51c321e; }
+.contact-link:focus-visible { outline:2px solid #ff5363; outline-offset:3px; }
+.contact-link__icon { display:grid; place-items:center; width:34px; height:34px; border-radius:7px; background:#4e202d; color:#ff8c9b; flex:0 0 34px; font-size:21px; }
+.contact-link--tg .contact-link__icon { background:#14364c; color:#5cc6ff; }
+.contact-link--wa .contact-link__icon { background:#143b2a; color:#60da9d; }
+.contact-link__arrow { margin-left:auto; color:#e9a4ac; font-size:17px; }
+@media(max-width:400px) { .contact-link { flex-basis:100%; } }
