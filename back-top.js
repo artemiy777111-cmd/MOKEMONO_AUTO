@@ -1,55 +1,38 @@
 (() => {
-  const dock = document.createElement('div')
-  dock.className = 'back-top'
-  dock.innerHTML = `<button type="button" aria-label="Наверх" title="Наверх">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 12l7-7 7 7M12 5v14"/>
-    </svg>
-  </button>`
-  document.body.append(dock)
-  const button = dock.querySelector('button')
+  const link = document.querySelector('a.back-top')
+  if (!link) return
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const banner = document.getElementById('cookie-banner')
-  const actions = document.querySelectorAll('main a:is(.btn, .cost-link, .outline)')
-  const content = document.querySelectorAll('main :is(a, button, input, select, textarea, table, .contact-actions, p, li, h2, h3, h4, .compare, .contact-link)')
+  const actions = document.querySelectorAll('main a, main button, main .contact-actions')
   let scheduled = false
 
   function update() {
     scheduled = false
-    const visible = window.scrollY > 80
-    dock.classList.toggle('is-visible', visible)
-    if (!visible) return
+    const hidden = window.scrollY <= 60
+    link.classList.toggle('is-hidden', hidden)
+    if (hidden) return
 
-    const box = dock.getBoundingClientRect()
-    let bottom = box.bottom
+    // Reserve the same tap target at every scroll position.
+    const box = link.getBoundingClientRect()
+    const base = link.offsetTop + link.offsetHeight + (parseFloat(link.style.getPropertyValue('--lift')) || 0)
+    let bottom = base
     if (banner && !banner.hidden) {
       const rect = banner.getBoundingClientRect()
       if (rect.right > box.left - 6) bottom = Math.min(bottom, rect.top - 10)
     }
-
-    // On narrow screens, fit into the right gutter beside fields and tables.
-    // Single full-width actions can instead sit just below the button.
-    const intersects = rect => rect.right > box.left - 4 &&
-      rect.bottom > bottom - box.height - 4 && rect.top < bottom + 4
-    let edge = 0
-    if (innerWidth < 1200) {
-      for (const action of actions) {
-        const rect = action.getBoundingClientRect()
-        if (intersects(rect) && rect.width > 0.75 * innerWidth && rect.height < 80) {
-          bottom = rect.top - 8
-          break
-        }
-      }
-      for (const el of content) {
-        for (const rect of el.getClientRects()) {
-          if (intersects(rect)) edge = Math.max(edge, rect.right)
-        }
+    const nearby = []
+    for (const el of actions) {
+      for (const rect of el.getClientRects()) {
+        if (rect.right > box.left - 3 && rect.top < bottom + 4 && rect.bottom > 0) nearby.push(rect)
       }
     }
-    const gap = document.documentElement.clientWidth - edge
-    dock.classList.toggle('compact', edge > 0)
-    dock.style.setProperty('--space', Math.max(16, Math.min(40, gap - 1)) + 'px')
-    dock.style.setProperty('--lift', Math.min(0, Math.max(box.height + 8, bottom) - box.bottom) + 'px')
+    nearby.sort((a, b) => b.top - a.top)
+    for (const rect of nearby) {
+      if (rect.bottom < bottom - box.height - 4) break
+      if (rect.top < bottom + 4) bottom = rect.top - 6
+    }
+    link.style.setProperty('--lift', Math.max(0, base - Math.max(bottom, box.height + 8)) + 'px')
   }
 
   function schedule() {
@@ -58,8 +41,9 @@
     requestAnimationFrame(update)
   }
 
-  button.addEventListener('click', () => {
-    document.querySelector('header a')?.focus({ preventScroll: true })
+  link.addEventListener('click', event => {
+    event.preventDefault()
+    document.getElementById('top').focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' })
   })
   window.addEventListener('scroll', schedule, { passive: true })

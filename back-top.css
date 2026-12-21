@@ -1,57 +1,41 @@
+/* Each page has its own #top link, usable even if the script cannot load. */
 .back-top {
+  --edge: max(5px, env(safe-area-inset-right, 0px));
   position: fixed;
-  z-index: 90;
-  right: max(clamp(6px, 1.4vw, 24px), env(safe-area-inset-right));
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  width: 46px;
-  height: 46px;
-  pointer-events: none;
-}
-.back-top button {
-  position: absolute; right: 0; bottom: 0;
+  z-index: 99990;
+  right: var(--edge);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--lift, 0px));
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
   border-radius: 50%;
-  border: 1px solid #ff4158;
-  background: linear-gradient(145deg, #39131c, #100e12 72%);
-  box-shadow: 0 4px 14px #0009, inset 0 0 12px #ff193121;
-  color: white;
-  cursor: pointer;
+  border: 1px solid #ff6475;
+  background: linear-gradient(145deg, #fa2541, #b60926);
+  color: #fff;
+  box-shadow: 0 3px 14px #080408aa, 0 0 12px #ff143334;
   touch-action: manipulation;
+  transition: opacity .2s, transform .2s ease-out, visibility .2s;
+}
+.back-top.is-hidden {
   opacity: 0;
   visibility: hidden;
-  translate: 0 var(--lift, 0px);
-  transform: translateY(7px) scale(.94);
-  transition: opacity .2s, transform .2s ease-out, visibility .2s, border-radius .16s;
+  pointer-events: none;
+  transform: translateY(7px);
 }
-.back-top.is-visible button {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-.back-top button:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.back-top:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.back-top:active { background: #ac1028 }
 @media (hover:hover) {
-  .back-top button:hover { background: #d91632; transform: translateY(-2px) }
+  .back-top:not(.is-hidden):hover { background: #ed1534; transform: translateY(-2px) }
 }
-.back-top button:active { transform: scale(.94) }
-@media (max-width: 760px) {
-  .back-top, .back-top button { width: 44px; height: 44px }
+@media (min-width: 761px) {
+  .back-top { --edge: clamp(12px, 1.4vw, 24px); width: 46px; height: 46px }
 }
-.back-top.compact button {
-  right: calc(-1 * max(clamp(6px, 1.4vw, 24px), env(safe-area-inset-right)));
-  width: var(--space);
-  height: 100%;
-  border-radius: 14px 0 0 14px;
-  border-right: 0;
-  box-shadow: 0 2px 6px #0006;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
 }
-.back-top.compact svg { width: min(22px, 100%) }
 @media (prefers-reduced-motion: reduce) {
-  .back-top button { transition: none; transform: none !important }
+  .back-top { transition: none; transform: none !important }
 }
 body > footer {
   padding-right: max(80px, 6%);
@@ -59,4 +43,16 @@ body > footer {
 }
 @media(max-width: 760px) {
   #cookie-settings ~ footer { padding-bottom: 44px }
+}
+
+/* Leave room for the full button beside long forms and numeric columns. */
+@media(max-width: 760px) {
+  #lead { padding-right: max(18px, 54px - 5vw) }
+  #top .rankings article { padding-right: max(16px, 54px - 5vw) }
+}
+@media(min-width: 761px) and (max-width: 920px) {
+  #top .rankings article { padding-right: max(20px, 64px - 5vw) }
+}
+@media(max-width: 380px) {
+  #top .rankings table { font-size: 12px }
 }

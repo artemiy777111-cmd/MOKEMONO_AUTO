@@ -137,10 +137,10 @@ header [aria-current]{color:#ff5363}
 }
 </style>
 
-<link rel="stylesheet" href="back-top.css">
-<script defer src="back-top.js"></script>
+<link rel="stylesheet" href="back-top.css?v=2">
+<script defer src="back-top.js?v=2"></script>
 </head>
-<body>
+<body id="top" tabindex="-1">
 <div class="speed-field" aria-hidden="true"><i style="--y:8%;--t:7s;--d:-2s"></i><i style="--y:25%;--t:9s;--d:-5s"></i><i style="--y:43%;--t:6s;--d:-1s"></i><i style="--y:61%;--t:8s;--d:-4s"></i><i style="--y:80%;--t:10s;--d:-7s"></i><i style="--y:97%;--t:7s;--d:-5s"></i></div>
 <header><a href="index.html#home"><span class="wordmark">МОКЕМОНО <em>АВТО</em></span></a><button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">☰</button><nav id="main-nav"><a href="auto-asia.html">Автомобили</a><a href="how-we-work.html">Как мы работаем</a><a href="buying-mistakes.html" aria-current="page">10 ошибок</a><a href="index.html#advantages">Преимущества</a><a href="index.html#delivery">Доставка</a><a href="index.html#vladivostok">Владивосток</a><a href="index.html#order">Контакты</a></nav><a class="btn small" href="index.html#order">Оставить заявку</a></header>
 <main>
@@ -304,4 +304,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   document.body.classList.add('motion-ready')
 }
 </script>
+<a class="back-top" href="#top" aria-label="Наверх" title="Наверх">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l7-7 7 7M12 5v14"/>
+  </svg>
+</a>
 </body></html>
