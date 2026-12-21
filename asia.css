@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}
 a:hover{ text-decoration:underline}
 
 h1,h2,h3{letter-spacing:-.045em;line-height:1.05;margin:20px 0}
-h1{font-size:clamp(44px,6.8vw,98px);margin-bottom:38px}
+h1{font-size:clamp(44px,6.8vw,98px);margin-bottom:20px}
 h2,.big{font-size:clamp(32px,4vw,58px);max-width:920px;text-wrap:balance}
 .big{margin-top:72px;font-size:clamp(28px,3vw,42px)}
 h3{font-size:25px;margin-top:0}
@@ -57,7 +57,9 @@ b{font-size:11px}
 
 
 
-.hero{position:relative;isolation:isolate;background:#080709cf;padding-block:5vw}
+.hero{position:relative;isolation:isolate;background:#080709cf;padding-block:min(5vw,72px) min(2vw,28px)}
+#japan{padding-top:clamp(18px,2vw,32px)}
+#japan>h2{margin-top:12px}
 
 h1{margin-top:0}
 p a,article a,aside a,.compare a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ff536462}
@@ -90,7 +92,7 @@ table{font-size:clamp(13px,3.7vw,16px)}
 .lamp-dim{animation:lampDim 6s ease-in-out infinite}
 .lamp-glow{animation:lampGlow 6s ease-in-out infinite}
 .speed-field i{position:absolute;left:-35%;width:170%;height:2px;top:var(--y);transform:rotate(-16deg);background:linear-gradient(90deg,transparent 5%,#9d1025 30%,#ff4058 48%,#ffb0b6 51%,#e51c32 55%,transparent 78%);box-shadow:0 0 13px #ff243e,0 0 35px #e51c3277;opacity:.65;animation:speedSweep var(--t) linear infinite;animation-delay:var(--d)}
-.hero{min-height:45vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero{min-height:min(37vw,534px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 body{isolation:isolate} .speed-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 90% 30%,#6b10252b,transparent 65%)}
 @media(max-width:760px){.speed-field i{height:2px;width:210%;left:-55%;opacity:.55}}
 
@@ -167,18 +169,18 @@ body{isolation:isolate} .speed-field{position:fixed;inset:0;overflow:hidden;poin
 .fuji-art::after{top:57%;height:24%;opacity:.52;animation:fujiMistBack 27s ease-in-out infinite alternate;animation-delay:-9s;filter:blur(2px)}
 .heroimage{overflow:hidden}
 .hero h1,.hero nav{position:relative;z-index:1}
-.art{position:absolute;inset:0 0 auto auto;width:60%;aspect-ratio:1400/933;pointer-events:none;z-index:0;mix-blend-mode:screen}
+.art{position:absolute;inset:0 max(0px,(100% - 1440px)/2) auto auto;width:min(50%,720px);aspect-ratio:1400/933;pointer-events:none;z-index:0;mix-blend-mode:screen}
 .fuji-art{position:absolute;inset:0;mix-blend-mode:screen;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 87%,transparent)}
 .fuji-art img,.brand-car img{display:block;width:100%;height:auto}
 .fuji-art::before,.fuji-art::after{aspect-ratio:1400/187;height:auto}
 .brand-car{position:absolute;width:71%;left:18.5%;top:70%;margin:0;filter:drop-shadow(0 12px 22px #e51c3233)}
 .brand-car svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){
-.hero{padding:0 5% 24px;align-items:stretch}
+.hero{padding:0 5% 14px;align-items:stretch}
 .art{position:relative;order:-1;width:calc(100% / .9);margin-inline:calc(-5% / .9);margin-bottom:6vw}
 .fuji-art{mask-image:linear-gradient(to bottom,#000 75%,transparent)}
 .brand-car{width:88%;left:6%;top:62%}
-.hero h1{font-size:clamp(34px,8vw,52px);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,8vw,52px);margin-bottom:12px;text-wrap:balance}
 .hero h1 br{display:none}
 .hero h1 br+em{white-space:nowrap}
 }
