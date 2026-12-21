@@ -9,7 +9,8 @@
 
 /* Responsive layout: desktop, tablet and phone */
 header{gap:16px;flex-wrap:wrap}header .logo{width:clamp(145px,17vw,230px)}header nav{flex:1}header>.btn{white-space:nowrap}.menu-toggle{display:none}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(520px,48vw,760px)}h1{font-size:clamp(40px,5.7vw,100px)}.grid,.steps,.order,.fields{min-width:0}.grid>*,.steps>*,.order>*,.fields>*,.feature-grid article>div,.inspection>div{min-width:0;overflow-wrap:anywhere}.btn,.outline{text-align:center;max-width:100%}input,select,textarea{min-width:0;font-size:16px}textarea{resize:vertical}.check input{flex:none;width:18px;height:18px}.brand-car{width:100%}.secondary{padding:8px 0}.menu-toggle:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #ff5363;outline-offset:4px}
-@media(max-width:1050px){header nav{order:3;flex-basis:100%}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{gap:24px}.rail-grid{grid-template-columns:1fr}.rail-grid article{flex-direction:row}}
+@media(max-width:1210px){header nav{order:3;flex-basis:100%}}
+@media(max-width:1050px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{gap:24px}.rail-grid{grid-template-columns:1fr}.rail-grid article{flex-direction:row}}
 @media(max-width:760px){header{padding:12px 5%;gap:10px;justify-content:space-between}header .logo{width:150px}header>.btn{margin-left:auto;font-size:12px;padding:12px 10px}.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:#151518;color:white;border:1px solid #444;border-radius:5px;font-size:22px}header nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-basis:100%}header nav a{padding:12px 8px;min-height:44px}header nav[hidden]{display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:40px 5% 65px;gap:16px}.hero h1{font-size:clamp(36px,9.5vw,68px);margin:18px 0}.hero p{font-size:17px;margin-bottom:20px}.hero-copy>.btn{display:block;width:100%}.secondary{display:block;text-align:center;margin:8px 0}.brand-car{width:min(100%,540px)}.hero-bottom{left:5%;right:5%;padding:14px 0}.section{padding:40px 5%}.order form{padding:18px}.countries article,.steps article{padding:20px}.feature-cta{width:100%}footer{flex-wrap:wrap;gap:8px}.sun{width:70vw;height:70vw}}
 @media(max-width:400px){header .logo{width:125px}header>.btn{font-size:11px;padding:10px 7px}.fields,.steps{grid-template-columns:1fr}.rail-panel{padding:15px}.feature-grid article,.inspection{padding:12px;gap:10px}.feature-icon{flex-basis:34px;height:34px;font-size:18px}.feature-grid h3,.inspection h3{font-size:18px}.order form{padding:14px}}
 
@@ -208,5 +209,5 @@ body{isolation:isolate} .speed-field{position:fixed;inset:0;overflow:hidden;poin
 
 /* Keep the menu stable before the mobile script initializes. */
 @media(max-width:760px){.menu-toggle[aria-expanded="false"] + #main-nav{display:none}}
-@media(min-width:761px) and (max-width:820px){header nav{column-gap:12px;font-size:13px}}
+@media(min-width:761px) and (max-width:880px), (min-width:1211px) and (max-width:1350px){header nav{column-gap:10px;font-size:13px}}
 #cookie-banner:not([hidden]) + #cookie-settings{display:none}
