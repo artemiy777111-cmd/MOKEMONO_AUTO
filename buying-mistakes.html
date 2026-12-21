@@ -84,7 +84,6 @@
   ]
 }</script>
 <style>
-header [aria-current]{color:#ff5363}
 .hero.intro{padding:0 6%;min-height:0;display:flex;align-items:center;height:clamp(390px,45vw,760px);border-bottom:1px solid #362124;background:radial-gradient(ellipse at 78% 58%,#391017,transparent 52%),#09090bcf}
 .intro .brand-car,.intro .copy{animation:enter .8s ease-out}
 .motion-ready .mistake.reveal-item{transition:opacity .65s ease,translate .65s ease,border-color .25s}
@@ -144,12 +143,15 @@ header [aria-current]{color:#ff5363}
 </head>
 <body id="top" tabindex="-1">
 <div class="speed-field" aria-hidden="true"><i style="--y:8%;--t:7s;--d:-2s"></i><i style="--y:25%;--t:9s;--d:-5s"></i><i style="--y:43%;--t:6s;--d:-1s"></i><i style="--y:61%;--t:8s;--d:-4s"></i><i style="--y:80%;--t:10s;--d:-7s"></i><i style="--y:97%;--t:7s;--d:-5s"></i></div>
-<header><a href="index.html#home"><span class="wordmark">МОКЕМОНО <em>АВТО</em></span></a><a class="home-link" href="index.html">
+<header>
+  <span class="wordmark">МОКЕМОНО <em>АВТО</em></span>
+  <a class="home-link" href="index.html">
   <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
     <path d="M2 11 12 2.5 22 11M4.5 9v11a1 1 0 0 0 1 1H10v-7h4v7h4.5a1 1 0 0 0 1-1V9"/>
   </svg>
   На главную
-</a><button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">☰</button><nav id="main-nav"><a href="auto-asia.html">Автомобили</a><a href="how-we-work.html">Как мы работаем</a><a href="buying-mistakes.html" aria-current="page">10 ошибок</a><a href="index.html#advantages">Преимущества</a><a href="index.html#delivery">Доставка</a><a href="index.html#vladivostok">Владивосток</a><a href="index.html#order">Контакты</a></nav><a class="btn small" href="index.html#order">Оставить заявку</a></header>
+</a>
+</header>
 <main>
 <div class="hero intro">
 <div class="heroimage" aria-hidden="true"></div>
@@ -277,25 +279,6 @@ header [aria-current]{color:#ff5363}
 </main>
 <footer>© МОКЕМОНО АВТО <span>Япония • Корея • Китай</span></footer>
 <script>
-const toggle = document.querySelector('.menu-toggle')
-const nav = document.querySelector('#main-nav')
-const mobile = matchMedia('(max-width:760px)')
-function showMenu(open) {
-  nav.hidden = mobile.matches && !open
-  toggle.setAttribute('aria-expanded', String(open))
-  toggle.textContent = open ? '×' : '☰'
-}
-showMenu(false)
-toggle.addEventListener('click', () => showMenu(nav.hidden))
-mobile.addEventListener('change', () => showMenu(false))
-nav.addEventListener('click', () => showMenu(false))
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
-    showMenu(false)
-    toggle.focus()
-  }
-})
-
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
