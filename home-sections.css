@@ -13,7 +13,7 @@
   order: 3;
   display: grid;
   flex: 0 0 100%;
-  grid-template-columns: 1fr 1.12fr .94fr 1.05fr .93fr 1.03fr .93fr;
+  grid-template-columns: 1fr 1.23fr .87fr 1.1fr .84fr 1fr .86fr 1.22fr;
   gap: 10px;
   font-size: clamp(16px, 1.27vw, 18px);
 }
@@ -82,9 +82,8 @@
   }
 }
 @media (min-width:761px) and (max-width:1199px) {
-  .home-header #main-nav:not([hidden]) { grid-template-columns: repeat(12, minmax(0, 1fr)) }
-  .home-header #main-nav a { grid-column: span 3; flex-direction: row; min-height: 60px }
-  .home-header #main-nav a:nth-child(n+5) { grid-column: span 4 }
+  .home-header #main-nav:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .home-header #main-nav a { flex-direction: row; min-height: 60px }
   .home-header #main-nav svg { width: 21px; height: 21px }
 }
 @media (max-width:760px) {
@@ -100,7 +99,6 @@
     text-align: left;
     gap: 7px;
   }
-  .home-header #main-nav a:last-child { grid-column: 1 / -1; justify-content: center }
   .home-header #main-nav svg { width: 21px; height: 21px }
 }
 @media (max-width:415px), (min-width:761px) and (max-width:850px) {
@@ -115,5 +113,97 @@
 }
 @media (max-width:760px) {
   .home-header .menu-toggle[aria-expanded=false] + #main-nav { display:none }
-  .home-header #main-nav a:last-child { flex-direction: row; min-height: 54px }
+}
+
+/* Telegram channel links are separate from the direct message contacts. */
+.home-header #main-nav .channel-nav {
+  border-color: #ed4158;
+  background: linear-gradient(135deg, #78152b, #410e1a);
+  box-shadow: inset 0 1px #ffffff15, 0 3px 18px #d5113221;
+}
+.home-header #main-nav .channel-nav svg { fill: currentColor; stroke: none }
+.channel-band {
+  margin: 0 auto;
+  max-width: 1500px;
+  padding: clamp(24px, 3vw, 46px) 6% 0;
+}
+.channel-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 36px);
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 20px;
+  border: 1px solid #8c293c;
+  background: radial-gradient(ellipse at 0% 25%, #601124, transparent 48%),
+              linear-gradient(110deg, #271017, #141116 63%, #350d17);
+  box-shadow: inset 0 1px #ffffff0a;
+}
+.channel-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(123deg, transparent 0 15px, #ee38521a 16px, transparent 17px);
+  mask-image: linear-gradient(100deg, transparent 48%, #000 85%);
+}
+.channel-symbol {
+  flex: none;
+  width: clamp(72px, 7.4vw, 108px);
+  color: #ff596f;
+  filter: drop-shadow(0 5px 16px #ff153655);
+}
+.channel-card h2 {
+  flex: 1 1 auto;
+  margin: 0;
+  max-width: 650px;
+  font: 700 clamp(26px, 2.35vw, 36px)/1.15 Arial, sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: #fff6f7;
+}
+.channel-card h2 span { color: #ff7788; white-space: nowrap }
+.channel-card .channel-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  flex: none;
+  margin-left: auto;
+  min-height: 64px;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: #e41935;
+  border: 1px solid #ff566c;
+  box-shadow: 0 8px 24px #bc072535;
+  font: 700 clamp(16px, 1.25vw, 19px)/1.3 Arial, sans-serif;
+  color: #fff;
+  text-align: center;
+  touch-action: manipulation;
+}
+.channel-subscribe svg { flex: none; fill: currentColor }
+@media (hover:hover) {
+  .home-header #main-nav .channel-nav:hover, .channel-card .channel-subscribe:hover {
+    background: #ff2542;
+    border-color: #ff8e9d;
+  }
+}
+.home-header #main-nav .channel-nav:is(:active,.is-pressed), .channel-card .channel-subscribe:active {
+  background: #b40e27;
+}
+@media(max-width: 1000px) {
+  .channel-symbol { display: none }
+  .channel-card .channel-subscribe { padding-inline:16px }
+}
+@media(max-width: 760px) {
+  .channel-band { padding: 22px 5% 0 }
+  .channel-card { flex-direction:column; align-items:stretch; padding:clamp(16px,4.5vw,26px); gap:20px; border-radius:16px }
+  .channel-card h2 { font-size:clamp(23px,6vw,30px); max-width:none }
+  .channel-card .channel-subscribe { width:100%; min-height:58px; padding:14px 10px; gap:8px; font-size:16px }
+  .channel-subscribe span { text-wrap:balance }
+}
+@media (prefers-reduced-motion: reduce) {
+  .channel-card .channel-subscribe { transition:none; transform:none }
 }
